@@ -391,6 +391,15 @@ var tabs=document.querySelectorAll('.tab'),panels=document.querySelectorAll('.pa
 tabs.forEach(function(t){t.onclick=function(){
   document.getElementById('p-'+t.dataset.t).scrollIntoView({behavior:'smooth',block:'start'});
 }});
+function scrollToHashPanel(){
+  if(!location.hash)return;
+  var panel=document.getElementById(location.hash.slice(1));
+  if(panel&&panel.classList.contains('panel')){
+    panel.scrollIntoView({behavior:'auto',block:'start'});
+  }
+}
+window.addEventListener('hashchange',scrollToHashPanel);
+window.addEventListener('load',scrollToHashPanel);
 // highlight the section currently in view
 var byId={};tabs.forEach(function(t){byId[t.dataset.t]=t});
 var io=new IntersectionObserver(function(es){es.forEach(function(e){
