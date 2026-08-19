@@ -147,7 +147,7 @@ function renderRound(){
  $("cnt").textContent=picks.length+" / "+R.items.length+" ranked";
  $("go").disabled=!done;
  $("go").textContent = (ri<ROUNDS.length-1) ? "Next round →" : "See result →";
- $("rlead").textContent = done ? "All set — tap any to reorder, or continue." : R.items[0]?R.items.length+" to rank. Tap again to undo.":"";
+ $("rlead").textContent = done ? "All set — tap any to reorder, or continue." : (R.lead || "");
 }
 function tap(idx){var p=picks.indexOf(idx);if(p>=0){picks.splice(p,1)}else{picks.push(idx)}renderRound()}
 function resetRound(){picks=[];renderRound()}
